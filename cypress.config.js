@@ -22,8 +22,9 @@ async function setupNodeEvents(on, config) {
 
 module.exports = defineConfig({
   e2e: {
+    baseUrl: "http://localhost:3000",
     specPattern: "cypress/e2e/**/*.feature",
-    supportFile: false,
+    supportFile: "cypress/support/e2e.js",
     setupNodeEvents,
   },
 });

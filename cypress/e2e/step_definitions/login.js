@@ -1,27 +1,33 @@
 import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor'
+import LoginPage from '../../support/pages/login.page'
+import DashboardPage from '../../support/pages/dashboard.page'
 
 Given('que estou na página de login', () => {
-  cy.visit('http://localhost:3000/login.html')
+  LoginPage.visitar()
 })
 
 When('informo um email e uma senha válidos', () => {
-  cy.get('#email').type('usuario@teste.com')
-  cy.get('#password').type('user123')
+  cy.fixture('usuario').then((usuario) => {
+    LoginPage.preencherEmail(usuario.emailValido)
+    LoginPage.preencherSenha(usuario.senhaValida)
+  })
 })
 
 When('informo um email e uma senha inválidos', () => {
-  cy.get('#email').type('usuario@teste.com')
-  cy.get('#password').type('senhaerrada')
+  cy.fixture('usuario').then((usuario) => {
+    LoginPage.preencherEmail(usuario.emailInvalido)
+    LoginPage.preencherSenha(usuario.senhaInvalida)
+  })
 })
 
 When('clico no botão de login', () => {
-  cy.get('#login-btn').click()
+  LoginPage.clicarLogin()
 })
 
 Then('devo ser direcionado para o dashboard', () => {
-  cy.url().should('include', 'dashboard')
+  DashboardPage.validarDashboard()
 })
 
 Then('devo visualizar uma mensagem de erro', () => {
-  cy.contains('Email ou senha incorretos').should('be.visible')
+  LoginPage.validarMensagemErro()
 })
